@@ -1,0 +1,19 @@
+{
+  "name": "PINKU OCR · Escáner multiestrategia (DEMO)",
+  "short_name": "PINKU OCR",
+  "description": "Escáner visual de velas con consenso de 10 estrategias. Solo demo, no ejecuta operaciones.",
+  "start_url": "/",
+  "scope": "/",
+  "display": "standalone",
+  "background_color": "#08060f",
+  "theme_color": "#08060f",
+  "lang": "es",
+  "icons": [
+    {
+      "src": "/static/icon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any"
+    }
+  ]
+}

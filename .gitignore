@@ -1,0 +1,13 @@
+.venv/
+__pycache__/
+*.pyc
+data/settings.json
+data/*.db
+data/*.db-wal
+data/*.db-shm
+data/overlay.json
+data/widget.log
+data/shots/
+assets/demo_iq_option.png
+logs/
+.DS_Store

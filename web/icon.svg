@@ -1,0 +1,25 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 128">
+  <defs>
+    <linearGradient id="gold" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#f1c40f"/>
+      <stop offset="0.5" stop-color="#c59b27"/>
+      <stop offset="1" stop-color="#8a6a12"/>
+    </linearGradient>
+    <radialGradient id="core" cx="0.35" cy="0.25" r="0.9">
+      <stop offset="0" stop-color="#ff5aa8"/>
+      <stop offset="0.55" stop-color="#a3125a"/>
+      <stop offset="1" stop-color="#0a0812"/>
+    </radialGradient>
+    <filter id="glow" x="-40%" y="-40%" width="180%" height="180%">
+      <feGaussianBlur stdDeviation="4" result="b"/>
+      <feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge>
+    </filter>
+  </defs>
+  <path d="M64 4 L118 22 V62 C118 94 94 114 64 124 C34 114 10 94 10 62 V22 Z"
+        fill="#0a0812" stroke="url(#gold)" stroke-width="5"/>
+  <path d="M64 13 L109 28 V61 C109 88 89 105 64 114 C39 105 19 88 19 61 V28 Z"
+        fill="url(#core)" stroke="#c59b27" stroke-width="1.5" opacity="0.95"/>
+  <text x="64" y="82" font-family="Cinzel, Georgia, serif" font-size="58" font-weight="900"
+        text-anchor="middle" fill="#ffd7e9" filter="url(#glow)">P</text>
+  <circle cx="64" cy="104" r="3.4" fill="#82ff7d"/>
+</svg>

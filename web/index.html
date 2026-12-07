@@ -1,0 +1,285 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>PINKU OCR · Escáner multiestrategia (DEMO)</title>
+  <meta name="theme-color" content="#08060f">
+  <link rel="icon" href="/static/icon.svg" type="image/svg+xml">
+  <link rel="manifest" href="/static/manifest.json">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@600;700;900&family=Rajdhani:wght@500;600;700&family=Fira+Code:wght@400;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/static/styles.css">
+</head>
+<body>
+  <div class="fx-glow glow-left" aria-hidden="true"></div>
+  <div class="fx-glow glow-right" aria-hidden="true"></div>
+  <div class="fx-vignette" aria-hidden="true"></div>
+
+  <div class="app">
+    <!-- ===================== UNIT FRAME ===================== -->
+    <header class="unit-frame">
+      <div class="avatar-shield">
+        <span class="avatar-rune">P</span>
+        <span class="level-badge">DEMO</span>
+      </div>
+
+      <div class="player-info">
+        <div class="player-name-row">
+          <h1 class="player-title">PINKU OCR</h1>
+          <span class="class-tag">SCANNER DE VELAS</span>
+          <span class="mode-chip"><i></i> MODO DEMO</span>
+        </div>
+        <div class="resource-bars">
+          <div class="bar-wrapper">
+            <div class="bar-fill bar-hp" id="bar-consensus"></div>
+            <span class="bar-text" id="bar-consensus-text">CONSENSO · 0%</span>
+          </div>
+          <div class="bar-wrapper">
+            <div class="bar-fill bar-mana" id="bar-quality"></div>
+            <span class="bar-text" id="bar-quality-text">CALIDAD DE LECTURA · 0%</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="quick-stats">
+        <div class="stat-box"><span class="stat-label">ACIERTOS</span><b class="stat-value value-win" id="stat-wins">0</b></div>
+        <div class="stat-box"><span class="stat-label">FALLOS</span><b class="stat-value value-loss" id="stat-losses">0</b></div>
+        <div class="stat-box"><span class="stat-label">WINRATE</span><b class="stat-value value-gold" id="stat-winrate">0%</b></div>
+        <div class="stat-box"><span class="stat-label">VELAS</span><b class="stat-value" id="stat-candles">0</b></div>
+      </div>
+    </header>
+
+    <!-- ===================== ACTION BAR ===================== -->
+    <nav class="action-bar" aria-label="Acciones del escáner">
+      <button class="spell-button primary" id="btn-scan" title="Capturar la zona y analizar">
+        <span class="spell-icon">◉</span> ESCANEAR
+      </button>
+      <button class="spell-button" id="btn-live" title="Escaneo automático cada N segundos">
+        <span class="spell-icon">▶</span> <span id="live-label">EN VIVO</span>
+      </button>
+      <button class="spell-button" id="btn-calibrate" title="Dibujar el recuadro del gráfico">
+        <span class="spell-icon">◱</span> CALIBRAR ZONA
+      </button>
+      <button class="spell-button" id="btn-upload" title="Analizar una captura del gráfico">
+        <span class="spell-icon">⇧</span> SUBIR IMAGEN
+      </button>
+      <button class="spell-button" id="btn-settings" title="Ajustes del escáner">
+        <span class="spell-icon">⚙</span> AJUSTES
+      </button>
+      <span class="action-spacer"></span>
+      <span class="action-hint">Arrastra o pega (Ctrl+V) una captura</span>
+    </nav>
+
+    <!-- ===================== MAIN GRID ===================== -->
+    <main class="main-hud-grid">
+      <!-- Columna principal -->
+      <div class="hud-column">
+        <!-- Vision -->
+        <section class="hud-panel vision-panel">
+          <div class="panel-header">
+            <h2 class="panel-title"><span>◈</span> CÁMARA DE VISIÓN</h2>
+            <span class="panel-meta" id="source-label">SIN CAPTURA</span>
+          </div>
+          <div class="panel-body">
+            <div class="radar-box" id="preview-box">
+              <img id="preview-img" alt="Captura analizada" hidden>
+              <div class="radar-grid" aria-hidden="true"></div>
+              <div class="preview-empty" id="preview-empty">
+                <div class="rune">◈</div>
+                <p>Calibra la zona del gráfico o suelta una captura aquí.</p>
+                <small>El escáner detecta velas verdes y rojas por visión artificial.</small>
+              </div>
+              <div class="scanline" aria-hidden="true"></div>
+              <div class="preview-badge" id="preview-badge" hidden>DEMO</div>
+              <div class="preview-status" id="preview-status"></div>
+            </div>
+
+            <div class="asset-row">
+              <div class="field"><span>ACTIVO</span><b id="asset-label">EUR/USD (OTC)</b></div>
+              <div class="field"><span>TEMPORALIDAD</span><b id="tf-label">1 min</b></div>
+              <div class="field"><span>VELAS</span><b id="candles-label">7</b></div>
+              <div class="field"><span>ZONA</span><b id="region-label">Sin calibrar</b></div>
+            </div>
+
+            <div class="advisor-strip">
+              <div class="advisor-icon">◉</div>
+              <p id="advisor-text">Calibra la zona del gráfico o carga una captura para comenzar. Todo se analiza en modo demo.</p>
+            </div>
+          </div>
+        </section>
+
+        <!-- Strategies -->
+        <section class="hud-panel strategies-panel">
+          <div class="panel-header">
+            <h2 class="panel-title"><span>⚔</span> CONSEJO DE ESTRATEGIAS</h2>
+            <span class="panel-meta"><b id="strat-count">—</b> votos</span>
+          </div>
+          <div class="panel-body">
+            <div class="quest-log-list" id="strategy-list">
+              <div class="empty-hint">Escanea para ver el voto de cada estrategia.</div>
+            </div>
+          </div>
+        </section>
+      </div>
+
+      <!-- Columna lateral -->
+      <div class="hud-column">
+        <!-- Oracle -->
+        <section class="hud-panel oracle-panel">
+          <div class="panel-header">
+            <h2 class="panel-title"><span>◈</span> ORÁCULO</h2>
+            <span class="panel-meta" id="oracle-time">--:--:--</span>
+          </div>
+          <div class="panel-body">
+            <div class="signal-stage" id="signal-stage" data-dir="ESPERAR">
+              <div class="signal-kicker" id="signal-kicker">SIN SEÑAL</div>
+              <div class="signal-main" id="signal-main">—</div>
+              <div class="signal-sub" id="signal-sub">Escanea para calcular el consenso</div>
+              <div class="countdown" id="countdown">--</div>
+
+              <div class="strength-block">
+                <div class="strength-head"><span>FUERZA DEL CONSENSO</span><b id="strength-label">0%</b></div>
+                <div class="strength-track"><i class="strength-fill" id="strength-fill"></i></div>
+              </div>
+
+              <div class="consensus-split">
+                <div class="split side-call">
+                  <div class="split-head"><span>CALL</span><b id="call-pct">50%</b></div>
+                  <div class="split-track"><i id="call-bar"></i></div>
+                </div>
+                <div class="split side-put">
+                  <div class="split-head"><span>PUT</span><b id="put-pct">50%</b></div>
+                  <div class="split-track"><i id="put-bar"></i></div>
+                </div>
+              </div>
+            </div>
+
+            <div class="signal-actions">
+              <button class="result-btn win" id="btn-win" disabled>✓ GANÓ</button>
+              <button class="result-btn loss" id="btn-loss" disabled>✕ PERDIÓ</button>
+            </div>
+            <div class="oracle-note" id="oracle-note">
+              Análisis estadístico de 10 estrategias sobre 5–10 velas. No es consejo financiero y no ejecuta operaciones.
+            </div>
+          </div>
+        </section>
+
+        <!-- History -->
+        <section class="hud-panel history-panel">
+          <div class="panel-header">
+            <h2 class="panel-title"><span>☰</span> REGISTRO DE SEÑALES</h2>
+            <button class="mini-link" id="btn-refresh">actualizar</button>
+          </div>
+          <div class="panel-body">
+            <div class="history-list" id="history-list">
+              <div class="empty-hint">Aún no hay señales guardadas.</div>
+            </div>
+          </div>
+        </section>
+      </div>
+    </main>
+
+    <footer class="footer-note">
+      <span>PINKU OCR v1 · visión artificial + consenso multiestrategia</span>
+      <span class="footer-sep">◆</span>
+      <b>No ejecuta operaciones · Solo demo y estudio</b>
+    </footer>
+  </div>
+
+  <!-- ===================== SETTINGS DRAWER ===================== -->
+  <div class="drawer-backdrop" id="drawer-backdrop" hidden></div>
+  <aside class="drawer" id="drawer" aria-hidden="true">
+    <div class="drawer-head">
+      <div>
+        <div class="drawer-kicker">CONFIGURACIÓN</div>
+        <h2>Ajustes del escáner</h2>
+      </div>
+      <button class="icon-btn" id="btn-close-drawer" aria-label="Cerrar">✕</button>
+    </div>
+
+    <div class="drawer-body">
+      <label class="form-field">
+        <span>Activo / par OTC</span>
+        <input id="set-asset" type="text" maxlength="48" placeholder="EUR/USD (OTC)">
+      </label>
+
+      <label class="form-field">
+        <span>Broker de referencia</span>
+        <select id="set-broker">
+          <option>IQ Option</option>
+          <option>Quotex</option>
+          <option>Deriv</option>
+          <option>Otro</option>
+        </select>
+      </label>
+
+      <label class="form-field">
+        <span>Temporalidad de la vela</span>
+        <select id="set-timeframe">
+          <option value="30">30 segundos</option>
+          <option value="60">1 minuto</option>
+          <option value="180">3 minutos</option>
+          <option value="300">5 minutos</option>
+        </select>
+      </label>
+
+      <div class="form-field range-field">
+        <div class="range-head"><span>Velas a analizar</span><b id="out-candles">7</b></div>
+        <input id="set-candles" type="range" min="5" max="10" step="1" value="7">
+        <small>Entre 5 y 10 velas recientes.</small>
+      </div>
+
+      <div class="form-field range-field">
+        <div class="range-head"><span>Intervalo de escaneo</span><b id="out-interval">8 s</b></div>
+        <input id="set-interval" type="range" min="3" max="60" step="1" value="8">
+        <small>Frecuencia del modo en vivo.</small>
+      </div>
+
+      <div class="form-field range-field">
+        <div class="range-head"><span>Vigencia de la señal</span><b id="out-validity">60 s</b></div>
+        <input id="set-validity" type="range" min="15" max="300" step="5" value="60">
+      </div>
+
+      <div class="form-field range-field">
+        <div class="range-head"><span>Fuerza mínima</span><b id="out-strength">15%</b></div>
+        <input id="set-strength" type="range" min="0" max="60" step="1" value="15">
+      </div>
+
+      <div class="form-field range-field">
+        <div class="range-head"><span>Calidad mínima</span><b id="out-quality">30%</b></div>
+        <input id="set-quality" type="range" min="0" max="80" step="5" value="30">
+        <small>Si la lectura es pobre, la señal queda en ESPERAR.</small>
+      </div>
+
+      <div class="region-card">
+        <div class="region-title">ZONA DE CAPTURA</div>
+        <p class="region-text" id="set-region-text">Sin calibrar</p>
+        <div class="region-actions">
+          <button class="ghost-btn" id="btn-calibrate-2">◱ Calibrar</button>
+          <button class="ghost-btn danger" id="btn-clear-region">Limpiar</button>
+        </div>
+      </div>
+
+      <label class="switch-field">
+        <span>Alertas de sonido</span>
+        <input type="checkbox" id="set-audio">
+        <i aria-hidden="true"></i>
+      </label>
+
+      <div class="demo-lock">
+        <b>🔒 MODO DEMO PERMANENTE</b>
+        <small>El escáner no envía órdenes ni se conecta a ningún broker. Solo lee píxeles de la pantalla y calcula probabilidades.</small>
+      </div>
+
+      <button class="save-btn" id="btn-save-settings">GUARDAR AJUSTES</button>
+    </div>
+  </aside>
+
+  <input type="file" id="file-input" accept="image/*" hidden>
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+  <script src="/static/app.js"></script>
+</body>
+</html>
